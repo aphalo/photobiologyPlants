@@ -34,6 +34,7 @@ Other phytochrome-related functions and data:
 \code{\link[=Pfr_Ptot_R_FR]{Pfr_Ptot_R_FR()}},
 \code{\link[=Phy_Sigma_FR]{Phy_Sigma_FR()}},
 \code{\link[=Phy_Sigma_R]{Phy_Sigma_R()}},
+\code{\link[=Phy_photoconversion]{Phy_photoconversion()}},
 \code{\link[=Phy_reaction_rates]{Phy_reaction_rates()}}
 }
 \concept{phytochrome-related functions and data}

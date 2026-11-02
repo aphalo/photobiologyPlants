@@ -36,9 +36,9 @@ Rate constants \eqn{k_1} Pr -> Pfr; \eqn{k_2} Pfr -> Pr; photoconversion rate
 \eqn{\nu = k_1 + k_2} for Type I Phytochrome.
 }
 \examples{
-library(photobiology)
 trimmed.sun.spct <- trim_wl(sun.spct, range = c(300, 770))
 with(trimmed.sun.spct, Phy_reaction_rates(w.length, s.e.irrad))
+with(trimmed.sun.spct, Phy_reaction_rates(w.length, s.e.irrad * 10))
 
 }
 \references{
@@ -54,15 +54,13 @@ Kronenberg, eds. Kluwer Academic Publishers, Dordrecht, pp. 211-269. ISBN
 \doi{10.1007/978-94-011-1884-2_10}
 }
 \seealso{
-\code{\link[photobiology]{q_ratio}} and
-  \code{\link[photobiology]{e_ratio}}
-
 Other phytochrome-related functions and data:
 \code{\link{PHYs.mspct}},
 \code{\link[=Pfr_Ptot]{Pfr_Ptot()}},
 \code{\link[=Pfr_Ptot_R_FR]{Pfr_Ptot_R_FR()}},
 \code{\link[=Phy_Sigma]{Phy_Sigma()}},
 \code{\link[=Phy_Sigma_FR]{Phy_Sigma_FR()}},
-\code{\link[=Phy_Sigma_R]{Phy_Sigma_R()}}
+\code{\link[=Phy_Sigma_R]{Phy_Sigma_R()}},
+\code{\link[=Phy_photoconversion]{Phy_photoconversion()}}
 }
 \concept{phytochrome-related functions and data}

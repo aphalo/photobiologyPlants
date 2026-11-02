@@ -15,7 +15,7 @@
 #'
 #' @return a list of three numeric values giving the photoconversion rate
 #'   (\eqn{\nu}) and reaction rates (\eqn{k_1}, \eqn{k_2}).
-#' @export
+#'
 #' @references Hayward, P. M. (1984) Determination of phytochrome parameters
 #' from radiation measurements. In Techniques in Photomorphogenesis, H. Smith
 #' and M. G. Holmes (eds). Academic Press, London, pp. 159-173. ISBN
@@ -27,21 +27,20 @@
 #' 978-0-7923-2551-2 (print), 978-94-011-1884-2 (on-line).
 #' \doi{10.1007/978-94-011-1884-2_10}
 #'
-#' @seealso \code{\link[photobiology]{q_ratio}} and
-#'   \code{\link[photobiology]{e_ratio}}
-#'
 #' @family phytochrome-related functions and data
 #'
+#' @export
+#'
 #' @examples
-#' library(photobiology)
 #' trimmed.sun.spct <- trim_wl(sun.spct, range = c(300, 770))
 #' with(trimmed.sun.spct, Phy_reaction_rates(w.length, s.e.irrad))
+#' with(trimmed.sun.spct, Phy_reaction_rates(w.length, s.e.irrad * 10))
 #'
 Phy_reaction_rates <- function(w.length,
                                s.irrad,
-                               unit.in="energy",
-                               check.spectrum=TRUE,
-                               use.cached.mult=FALSE){
+                               unit.in = "energy",
+                               check.spectrum = TRUE,
+                               use.cached.mult = FALSE) {
   # sanity check for wavelengths
   if (check.spectrum && !check_spectrum(w.length, s.irrad)) {
     return(NA)

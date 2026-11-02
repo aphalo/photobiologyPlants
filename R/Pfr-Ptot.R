@@ -126,7 +126,7 @@ Pfr_Ptot.source_spct <- function(x,
     if (wl_stepsize(spct)[2] > 10) {
       # phytochrome data have steps 4 to 10 nm
       warning("Spectrum 'x' wavelength resolution: ",
-              wl_stepsize(spct), ". Expect bad Pfr:Ptot estimate!", )
+              wl_stepsize(spct), ". Expect bad Pfr:Ptot estimate!")
     }
     Pfr_P_ratio(
       w.length = spct$w.length,

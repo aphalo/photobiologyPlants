@@ -27,6 +27,7 @@ reference:
     - Phy_Sigma_R
     - Phy_Sigma_FR
     - Phy_reaction_rates
+    - Phy_photoconversion
     - phytochrome.spct
   - title: Cryptochromes
     desc: Data sets related to the plant photoreceptors cryptochromes which mediate responses to UVA, blue and green radiation.

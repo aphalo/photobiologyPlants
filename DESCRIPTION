@@ -1,8 +1,8 @@
 Package: photobiologyPlants
 Type: Package
 Title: Plant Photobiology Related Functions and Data
-Version: 0.6.2
-Date: 2026-09-17
+Version: 0.6.2.9000
+Date: 2026-11-02
 Authors@R:
     person("Pedro J.", "Aphalo", email = "pedro.aphalo@helsinki.fi", role = c("aut", "cre"), comment = c(ORCID = "https://orcid.org/0000-0003-3385-972X"))
 Maintainer: Pedro J. Aphalo <pedro.aphalo@helsinki.fi>
@@ -32,4 +32,4 @@ URL: https://docs.r4photobiology.info/photobiologyPlants/
     https://github.com/aphalo/photobiologyplants
 BugReports: https://github.com/aphalo/photobiologyplants/issues
 Config/testthat/edition: 2
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

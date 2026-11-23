@@ -114,13 +114,17 @@ Phy_photoconversion.source_spct <-
       if (na.rm) {
         x <- stats::na.omit(x)
       }
-      x <- photobiology::fscale(x,
-                                range = range,
-                                f = f,
-                                target = target,
-                                unit.out = "photon",
-                                set.scaled = FALSE,
-                                ...)
+      if (is.null(target)) {
+        x <- e2q(x, action = "replace")
+      } else {
+        x <- photobiology::fscale(x,
+                                  range = range,
+                                  f = f,
+                                  target = target,
+                                  unit.out = "photon",
+                                  set.scaled = FALSE,
+                                  ...)
+      }
       y <- trim_spct(x, range = c(300, 770))
       z <- with(y, Phy_reaction_rates(w.length = w.length,
                                       s.irrad = s.q.irrad,

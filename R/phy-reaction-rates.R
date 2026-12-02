@@ -43,7 +43,7 @@ Phy_reaction_rates <- function(w.length,
                                use.cached.mult = FALSE) {
   # sanity check for wavelengths
   if (check.spectrum && !check_spectrum(w.length, s.irrad)) {
-    return(NA)
+    return(list(k1 = NA_real_, k2 = NA_real_, nu = NA_real_))
   }
   if (unit.in == "energy") {
     s.q.irrad <- as_quantum_mol(w.length,s.irrad)
@@ -52,7 +52,7 @@ Phy_reaction_rates <- function(w.length,
     s.q.irrad <- s.irrad
   } else {
     warning("'unit.in' value not supported.")
-    return(NA)
+    return(list(k1 = NA_real_, k2 = NA_real_, nu = NA_real_))
   }
   #
   Pr.wave.raw <- s.q.irrad * Phy_Sigma_R(w.length, use.cached.mult)

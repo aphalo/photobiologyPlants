@@ -94,14 +94,19 @@ and photoconversion rate \eqn{\nu = k_1 + k_2} for Type I Phytochrome
 The photoequilibrium \eqn{P_{fr}:P_{tot}} computed with method
   \code{\link{Pfr_Ptot}()} describes the relative abundance of \eqn{P_{fr}}
   brought by the balance between the opposing rates \eqn{k_1} and \eqn{k_2}.
-  In contrast,  \eqn{k_1} and \eqn{k_2} describe the reaction rates
+  In contrast, \eqn{k_1} and \eqn{k_2} describe the reaction rates
   themselves. The photoconversion rate \eqn{\nu} is dependent on irradiance
   in addition to dependent on the shape of the light spectrum. While the
   phytochrome-mediated low fluence response (LFR) is considered dependent on
   the photoequilibrium \eqn{P_{fr}:P_{tot}}, the phytochrome-mediated high
   irradiance response (HIR) is considered to be dependent on the phytochrome
-  photoconversion rate \eqn{\nu}. The model used here is assumed to describe
-  only HIR dependent on phytochrome A.
+  photoconversion rate \eqn{\nu}. The model used here is assumed to
+  inform only about HIR-dependent responses mediated by phytochrome A.
+
+  \strong{The computation is based on the \emph{in vitro} properties of the
+  photoreceptor molecule, and ignores that the light spectrum "seen" by
+  these molecules \emph{in vivo} inside a leaf or other plants' organs
+  differs from the spectrum of the light incident on a plant or its parts.}
 
   Method \code{Phy_photoconversion()} is a wrapper that combines scaling of
   spectral data with computation of reactions rates, using

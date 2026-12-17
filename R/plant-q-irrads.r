@@ -30,18 +30,34 @@
 #'
 #' @details PAR is defined by a very simple biological spectral weighting
 #'   function (BSWF) giving equal action per photon in the range 400 nm to 700
-#'   nm. Radiation in the range 700 to 750 nm has a synergistic effect on the
-#'   photosynthesis rate as long as it is present in addition to PAR. This
-#'   synergism is called Emerson's effect. An alternative definition, ePAR, was
-#'   proposed by Bugbee and Zhen. It uses the same BSWF as PAR but over the
-#'   range 400 to 750 nm. Apogee, sells nowadays a sensor able to directly
-#'   measure this photon irradiance, type SQ-610-SS ePAR sensor. The limitation
-#'   is, as these authors have demonstrated, that when the contribution of FR is
-#'   more than 40% of PAR, the excess FR no longer contributes significantly to
-#'   photosynthesis. This can be assessed by quantifying both components
-#'   separately, either from spectral data or using a sensor with at least two
-#'   channels, such as Apogee's S2-141-SS PAR-FAR sensor. This bounded extended
-#'   PAR is labelled here xPAR.
+#'   nm. PAR is very widely used in the plants sciences and agriculture to
+#'   quantify light. A simple definition was adopted because the details of the
+#'   actual action spectrum of photosynthesis are variable among and within
+#'   species, affected by growing conditions and measurement protocol, most
+#'   notably in the UV-A1 and far-red regions of the spectrum.
+#'
+#'   Radiation in the range 700 to 750 nm can have a synergistic effect on the
+#'   quantum efficiency of photosynthesis as long as it is present in addition to
+#'   PAR. This synergism is called Emerson's effect. The quantum efficiency of
+#'   photosynthesis is by definition based on absorbed photons rather than
+#'   incident ones.
+#'
+#'   An alternative to PAR, extended photosynthetically active radiation, ePAR,
+#'   was proposed by Bugbee and Zhen. It uses the same BSWF as PAR but over the
+#'   range 400 to 750 nm, instead of 400 to 7o0 nm, which in \strong{most cases
+#'   overestimates the contribution of these wavelengths to the photosynthesis
+#'   rate} as photons of wavelengtsh > 700 nm are less effectively absorbed by
+#'   plants' leaves than those in PAR.
+#'
+#'   Apogee, sells a sensor able to directly measure this photon irradiance, the
+#'   SQ-610-SS ePAR sensor. A further limitation is that when the contribution
+#'   of FR is more than 40% of PAR, the excess FR no longer contributes
+#'   significantly to photosynthesis. This can be assessed by quantifying both
+#'   components separately, either from spectral data or using a sensor with at
+#'   least two channels, such as Apogee's S2-141-SS PAR-FAR sensor. This bounded
+#'   extended PAR is labelled here xPAR. It must be noted that \strong{xPAR does
+#'   not correct for the fundamental weakness of not addressing the consequences
+#'   of low absorptance.}
 #'
 #'   Under natural illumination and commonly used plant grow lights, a
 #'   difference between unconstrained (ePAR) and constrained (xPAR) extended PAR
@@ -50,18 +66,20 @@
 #'   single-channel broadband sensor, this function can be used to check under
 #'   which conditions ePAR and xPAR irradiances differ.
 #'
-#'   Methods \code{xPAR_irrad()} return four photon irradiances: ePAR (400-750 nm,
-#'   unconstrained), xPAR(400-750 nm, with FR contribution constrained to a
-#'   maximum of 40% of PAR), PAR (400-700 nm) and FR (700-750 nm).
+#'   Methods of \code{xPAR_irrad()} return four photon irradiances: ePAR
+#'   (400-750 nm, unconstrained), xPAR(400-750 nm, with FR contribution
+#'   constrained to a maximum of 40% of PAR), PAR (400-700 nm) and FR (700-750
+#'   nm).
 #'
 #' @return a data.frame with four numeric variables photon irradiances for xPAR,
-#'   ePAR, PAR, and the far-red with wavelength 700 to 750 nm. expressed in
+#'   ePAR, PAR, and the far-red with wavelength 700 to 750 nm, expressed in
 #'   \eqn{mol\,m^{-2}\,s^{-1}} if \code{scale.factor = 1}, and possibly additional
-#'   ones with metadata copied from the spectra. The data frame has one row for
+#'   columns with metadata copied from the spectra. The data frame has one row for
 #'   each spectrum in the object passed as argument to formal parameter
 #'   \code{spct}.
 #'
-#' @seealso \code{\link[photobiology]{q_irrad}()} and
+#' @seealso \code{\link[photobiology]{q_irrad}()},
+#'   \code{\link[photobiology]{waveband}()} and
 #'   \code{\link[photobiologyWavebands]{PAR}()}.
 #'
 #' @family photosynthesis-related functions and data

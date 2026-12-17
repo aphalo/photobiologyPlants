@@ -1,16 +1,22 @@
 Package: photobiologyPlants
 Type: Package
 Title: Plant Photobiology Related Functions and Data
-Version: 0.6.2.9001
-Date: 2026-11-19
+Version: 0.6.3
+Date: 2026-12-17
 Authors@R:
     person("Pedro J.", "Aphalo", email = "pedro.aphalo@helsinki.fi", role = c("aut", "cre"), comment = c(ORCID = "https://orcid.org/0000-0003-3385-972X"))
 Maintainer: Pedro J. Aphalo <pedro.aphalo@helsinki.fi>
-Description: Provides functions for quantifying visible (VIS) and ultraviolet
-    (UV) radiation in relation to the photoreceptors Phytochromes,
-    Cryptochromes, and UVR8 which are present in plants. It also includes data 
-    sets on the optical properties of plants. Part of the 'r4photobiology' 
-    suite, Aphalo P. J. (2015) <doi:10.19232/uv4pb.2015.1.14>.
+Description: Provides functions for quantifying visible (VIS), ultraviolet
+    (UV), near infrared (FR and NIR), and globalradiation in relation plants' 
+    responses and plants' optical properties. Responses related mediated by
+    sensory photoreceptors, including Phytochromes, Cryptochromes, and UVR8, 
+    to energy capture by photosynthesis, to protective screening of radiation
+    and to the energy-dependent reference evapotraspiration and stomatal 
+    conductance are considered. It also provides data sets on the optical 
+    properties of plants and on action spectra of photosynthesis, as well as 
+    absorptance spectra of plants' leaves and several plant pigments. Part of 
+    the 'r4photobiology' suite, Aphalo P. J. (2015) 
+    <doi:10.19232/uv4pb.2015.1.14>.
 License: GPL (>= 2)
 VignetteBuilder: knitr
 Depends:
@@ -32,4 +38,4 @@ URL: https://docs.r4photobiology.info/photobiologyPlants/
     https://github.com/aphalo/photobiologyplants
 BugReports: https://github.com/aphalo/photobiologyplants/issues
 Config/testthat/edition: 2
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

@@ -8,9 +8,9 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Provides functions for quantifying visible (VIS) and ultraviolet (UV) radiation in relation to the photoreceptors Phytochromes, Cryptochromes, and UVR8 which are present in plants. It also includes data sets on the optical properties of plants. Part of the 'r4photobiology' suite, Aphalo P. J. (2015) \doi{10.19232/uv4pb.2015.1.14}.
+Provides functions for quantifying visible (VIS), ultraviolet (UV), near infrared (FR and NIR), and globalradiation in relation plants' responses and plants' optical properties. Responses related mediated by sensory photoreceptors, including Phytochromes, Cryptochromes, and UVR8, to energy capture by photosynthesis, to protective screening of radiation and to the energy-dependent reference evapotraspiration and stomatal conductance are considered. It also provides data sets on the optical properties of plants and on action spectra of photosynthesis, as well as absorptance spectra of plants' leaves and several plant pigments. Part of the 'r4photobiology' suite, Aphalo P. J. (2015) \doi{10.19232/uv4pb.2015.1.14}.
 }
-\details{
+\note{
 Package 'photobiologyPlants' is part of a suite of packages for
   analysis and plotting of data relevant to photobiology (described at
   \url{https://www.r4photobiology.info/}). The current component package
@@ -28,7 +28,7 @@ Package 'photobiologyPlants' is part of a suite of packages for
 Aphalo, Pedro J. (2015) The r4photobiology suite. UV4Plants Bulletin, 2015:1,
 21-29. \doi{10.19232/uv4pb.2015.1.14}.
 
-Aphalo, P. J., Albert, A., Bjoern, L. O., McLeod, A. R., Robson, T. M.,
+Aphalo, P. J., Albert, A., Björn, L. O., McLeod, A. R., Robson, T. M.,
 Rosenqvist, E. (Eds.). (2012). Beyond the Visible: A handbook of best
 practice in plant UV photobiology (1st ed., p. xxx + 174). Helsinki:
 University of Helsinki, Department of Biosciences, Division of Plant Biology.

@@ -22,40 +22,36 @@ knitr::opts_chunk$set(
 [![doi](https://img.shields.io/badge/doi-10.32614/CRAN.package.photobiologyPlants-blue.svg)](https://doi.org/10.32614/CRAN.package.photobiologyPlants)
 <!-- badges: end -->
 
-Package '**photobiologyPlants**' provides pre-defined functions for quantifying
+Package '**photobiologyPlants**' provides functions for quantifying
 visible ('VIS'), near infra-red ('NIR') and ultraviolet ('UV') radiation in
-relation to their effects on plants together with action spectra for
-photosynthesis. Absorbance spectra for the plant photoreceptors in families
-'phytochromes', 'cryptochromes', 'zeitlupe proteins', 'phototropins' and
-'UVR8s' are included together with absorbance spectra for plants' "mass pigments",
-including chlorophylls, carotenoids and some other metabolites such as flavonoids.
+relation to their effects on plants: 
 
-The package also includes data sets on the optical properties of plant organs,
-including whole-leaf reflectance, absorptance, transmittance and 
-fluorescence spectra. 
+- action spectra for net photosynthesis,
+- absorbance spectra and/or optical cross sections for the plant photoreceptors in families
+'phytochromes', 'cryptochromes', 'zeitlupe proteins', 'phototropins' and 'UVR8s', 
+- absorbance spectra for plants' "mass pigments", including chlorophylls, carotenoids, flavonoids and some other metabolites,
+- data sets on the spectral optical properties of plant organs, including whole-leaf reflectance, absorptance, transmittance and fluorescence spectra.
+- functions related to the water and energy balance of plants, including for the computation of reference evapotranspiration (ET) using multiple definitions or standards. *Earlier in 'photobiology' (< 0.12.0), now in 'photobiologyPlants' (>= 0.6.0)*.
+- functions for unit and base of expression conversiosn for water vapour in air as well as for stomatal conductance. *Earlier in 'photobiology' (< 0.12.0), now in 'photobiologyPlants' (>= 0.6.0)*.
 
-All data are derived from the scientific literature. Please, see the help pages
-for the different data sets for details about the primary sources of the data.
-
-The package includes functions for the calculation of reference 
-evapotranspiration using different approaches, for unit conversions for water in 
-the atmosphere and for the computation of the energy balance of vegetation. 
-These functions were included in package 'photobiology' (< 0.12.0) and have been
-migrated to 'photobiologyPlants' (>= 0.6.0).
+All data are derived from and computations based on the scientific literature. Please, see the help pages for the different data sets and functions for details about the primary sources.
 
 The data in this package are stored in objects of classes defined in package 
-'**photobiology**' which are mostly backwards compatible with data frames but
-include metadata as attributes.
+['**photobiology**'](https://docs.r4photobiology.info/photobiology) which are mostly backwards compatible with data frames but include metadata as attributes.
 
 This package is part of a suite of R packages for photobiological calculations 
-described at the [r4photobiology](https://www.r4photobiology.info) web site.
+described at the [r4photobiology](https://www.r4photobiology.info) web site. Packages 
+['**photobiologySun**'](https://docs.r4photobiology.info/photobiologySun), ['**photobiologyLamps**'](https://docs.r4photobiology.info/photobiologyLamps), and ['**photobiologyLEDs**'](https://docs.r4photobiology.info/photobiologyLEDs) provide spectral irradiance data in a compatible format, while ['**photobiologyFilters**'](https://docs.r4photobiology.info/photobiologyFilters) provides spectral data for optical properties of materials, including optical filters. In relation to photoperiodic responses of plants, ['**SunCalcMeeus**'](https://docs.r4photobiology.info/SunCalcMeeus) provides functions for astronomical computations, including day- and night lengths and solar angles. 
 
 ## Examples
 
 ```{r, message=FALSE}
 library(photobiologyPlants)
 eval_plots <- requireNamespace("ggspectra", quietly = TRUE)
-if (eval_plots) library(ggspectra)
+if (eval_plots) {
+  library(ggspectra)
+  set_theme(theme_bw() + theme(legend.position = "top"))
+}
 ```
 
 Spectral data are stored in R objects of classes defined in package 
@@ -69,25 +65,39 @@ Objects contain metadata that can be queried. The `comment` attribute
 commonly used in R.
 
 ```{r}
-comment(McCree_photosynthesis.mspct$oats)
+comment(McCree_photosynthesis.mspct$oats) |> strwrap()
 ```
 
 And also other attributes defined in package 'photobiology'.
 
 ```{r example2}
-what_measured(McCree_photosynthesis.mspct$oats)
-how_measured(McCree_photosynthesis.mspct$oats)
+what_measured(McCree_photosynthesis.mspct$oats) |> strwrap()
+how_measured(McCree_photosynthesis.mspct$oats) |> strwrap()
 is_normalised(McCree_photosynthesis.mspct$oats)
 ```
 
-Functions defined in package 'ggspectra' make plotting easy. For example, to
-plot the action spectrum of photosynthesis in Oats we can use.
+Functions defined in package ['**ggspectra**'](https://docs.r4photobiology.info/ggspectra)   make plotting easy. For example, to plot action spectra of photosynthesis we can use:
 
-```{r, eval=eval_plots}
-autoplot(McCree_photosynthesis.mspct$oats, unit.out = "photon")
+```{r, eval=eval_plots, warning=FALSE}
+#| fig-asp: 1.5
+autoplot(McCree_photosynthesis.mspct, facets = 1,
+         unit.out = "photon", geom = c("spct", "line"))
 ```
 
-We can calculate the R:FR photon ratio of a light-source or iradiance spectrum,
+The *in-vitro* absorbance spectrum of chlorophyll-*a* in dimethyl-ether (DME) can be plotted with:
+
+```{r, eval=eval_plots}
+autoplot(chlorophylls.mspct$Chl_a_DME, 
+         plot.qty = "absorbance", geom = c("spct", "line"))
+```
+
+The *in-vivo* absorptance, reflectance and transmittance spectra of a leaf of *Solidago altissima* can be plotted with:
+
+```{r, eval=eval_plots, warning=FALSE}
+autoplot(Solidago_altissima.mspct$upper_adax, norm = FALSE)
+```
+
+We can calculate the R:FR photon ratio of a light-source or irradiance spectrum,
 in this case the solar spectrum at ground level measured on at a specific
 location and time, included in package 'photobiology'.
 
@@ -95,10 +105,16 @@ location and time, included in package 'photobiology'.
 R_FR(sun.spct)
 ```
 
-We can also estimate the photo-equilibrium of phytochrome exposed _in vitro_ to the same spectrum. 
+We can estimate the photo-equilibrium of phytochrome exposed _in vitro_ to the same spectrum. 
 
 ```{r}
 Pfr_Ptot(sun.spct)
+```
+
+We can estimate the photo-conversion rate of phytochrome exposed _in vitro_ to the same spectrum. 
+
+```{r}
+Phy_photoconversion(sun.spct, value.returned = "all")
 ```
 
 ## Installation

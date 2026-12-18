@@ -3,6 +3,7 @@ photobiologyPlants 0.6.3
 
 * Add method `Phy_photoconversion()` for computation of the phytochrome A
 photoconversion rate and the underlying photoreaction rates.
+* Rebuild data objects with 'photobiology' (== 0.14.4).
 
 photobiologyPlants 0.6.2
 ========================
